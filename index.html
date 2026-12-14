@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class transcript prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm instructor's worksheet, practical and quiet
+   IDEA: a three-step form that turns a caption file into a ready-to-paste message
+   PICTURE: the working tool itself: drop zone, live recording check, preview
+   COLOUR and TYPE: white ground, deep blue ink panels, one amber accent; Source Serif 4 titles, Inter body
+   LAYOUT: one column of numbered steps, result panel below; stacks cleanly at phone width */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#14202b,#e6edf3);--mute:light-dark(#566573,#9aa8b5);--line:light-dark(#d9e1e8,#2a3a48);--panel:light-dark(#eef3f7,#16222d);--blue:light-dark(#1d4f7a,#7fb4e0);--amber:light-dark(#b86e00,#f2b544);--warn:light-dark(#9a3412,#fdba74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+h1{font:600 clamp(30px,4.5vw,42px)/1.08 "Source Serif 4",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+h2{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 28px}
+.step{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px}
+.n{width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);display:grid;place-items:center;font-weight:600}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;background:var(--panel);cursor:pointer}
+.drop.over{border-color:var(--blue)}
+.drop strong{color:var(--blue)}
+textarea,input[type=number]{font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
+textarea:focus,input:focus,button:focus-visible,a:focus-visible,.drop:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-top:12px}
+.row label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.row input{width:110px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--blue);font-weight:500;min-height:32px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 14px}
+.stat{background:var(--panel);border-radius:10px;padding:12px}
+.stat b{display:block;font-size:24px;font-weight:600;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mute)}
+.qual{border-left:4px solid var(--amber);padding:8px 14px;background:var(--panel);border-radius:0 8px 8px 0;font-size:15px}
+.qual.poor{border-color:var(--warn)}
+pre{background:var(--panel);border-radius:10px;padding:14px;max-height:280px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:12px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button,.go{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.ghost{background:transparent;color:var(--blue)}
+.go{background:var(--amber);border-color:var(--amber);color:#14202b}
+button:disabled{opacity:.45;cursor:not-allowed}
+.msg{font-size:14px;color:var(--mute);min-height:20px;margin-top:8px}
+.priv{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+.hidden{display:none}
+.rep{border:1px solid var(--line);border-radius:10px;padding:6px 18px 14px;margin-top:8px;max-height:720px;overflow:auto}
+.rep h1,.rep h2,.rep h3,.rep h4{font:600 18px/1.3 "Source Serif 4",Georgia,serif;margin:18px 0 6px}.rep h3,.rep h4{font-size:16px}
+.rep p,.rep li{font-size:15px;line-height:1.55}.rep ul,.rep ol{padding-left:22px}
+.rep table{border-collapse:collapse;font-size:14px;margin:8px 0;display:block;overflow-x:auto}.rep th,.rep td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.rep .basis{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+.rep code{font-size:13px}
+button.ts{all:unset;cursor:pointer;color:var(--blue);text-decoration:underline dotted;font-variant-numeric:tabular-nums;white-space:nowrap;border-radius:3px}
+button.ts:focus-visible{outline:2px solid var(--amber)}
+button.ts.on{background:var(--panel)}
+.evidence{background:var(--panel);border-radius:8px;padding:8px 12px;margin:6px 0 12px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.evidence .hit{background:light-dark(#fde7b0,#5a4410);border-radius:3px}
+.evidence .cap{font:12px Inter,system-ui,sans-serif;color:var(--mute);margin-bottom:4px;white-space:normal}
+.how{margin:4px 0 14px}.how ol{margin:6px 0 10px;padding-left:22px}.how li{margin:3px 0}.how h3.sub{margin-top:12px}
+.mlist{display:grid;gap:6px;margin-top:10px}
+.mi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--panel);border-radius:8px;padding:8px 10px;font-size:14px}
+.mi .nm{font-weight:500;overflow-wrap:anywhere;flex:1 1 180px}
+.mi select{font:14px Inter,system-ui,sans-serif;min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 6px}
+.mi .sz{color:var(--mute);font-size:13px;white-space:nowrap}
+.mi button{min-height:36px;padding:0 12px;font-size:14px}
+.lab{display:block;font-weight:500;margin:16px 0 6px}
+fieldset.areas{border:0;padding:0;margin:18px 0 0}
+legend{font-weight:500;padding:0;margin-bottom:4px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.check small{display:block;color:var(--mute);font-size:14px}
+.rate{border-top:1px solid var(--line);padding:12px 0}
+.rate h3{font-size:16px;margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px 18px}
+.opts label{display:flex;gap:6px;align-items:center;min-height:36px;cursor:pointer}
+.rate input[type=text]{font:16px Inter,system-ui,sans-serif;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:6px}
+.warn{color:var(--warn)}
+h3.sub{font-size:15px;font-weight:600;margin:18px 0 4px}
+.heatwrap{overflow-x:auto;padding-bottom:6px}
+.heat{display:grid;gap:2px;font-size:12px}
+.heat .rl{padding:6px 8px 6px 0;line-height:1.25;position:sticky;left:0;background:var(--bg)}
+.heat .rl small{display:block;color:var(--mute);font-size:12px}
+.heat .c{display:flex;align-items:center;justify-content:center;font-weight:600;min-height:38px}
+.heat .t{color:var(--mute);text-align:left;padding:2px 0;white-space:nowrap}
+.heat .pt{background:var(--panel);color:var(--ink);font-size:12px;padding:4px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-height:26px;display:flex;align-items:center}
+.key{display:flex;gap:6px 16px;font-size:12px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.tl{color:var(--ink);margin-top:6px}.tl .mute{fill:var(--mute)}.tl .gl{stroke:var(--line);stroke-width:1}.tl .pinnum{fill:var(--bg)}
+.mos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px;font-size:14px;line-height:1.45}
+.mo b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;margin-right:6px}
+.mo .mute{color:var(--mute);font-size:13px}.mo div{margin-top:4px}
+.msgs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.msgs li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--panel);border-radius:8px;padding:8px 10px;font-size:14px}
+.msgs button{min-height:36px;padding:0 12px;font-size:14px;flex:none}.msgs span{flex:1 1 200px}
+button.mbtn{all:unset;cursor:pointer;color:var(--blue);font:500 12px Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+button.mbtn:focus-visible{outline:2px solid var(--amber)}
+.method{background:var(--panel);border-radius:8px;padding:10px 12px;margin:6px 0 12px;font-size:13px;line-height:1.5}
+.method p{margin:0 0 8px;font-size:13px}.method button{min-height:34px;padding:0 12px;font-size:13px}
+.item{margin:8px 0}.item .check{margin:0}
+.est{margin:0 0 0 30px}.est summary{font-size:13px;font-weight:400;min-height:24px}.est p{color:var(--mute);font-size:13px;margin:2px 0 6px;line-height:1.5}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr)}.n{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Get feedback on a class from its transcript</h1>
+  <p class="lede">Turn the caption file from your class recording into messages for U-M GPT. You'll get back a timeline of the class, a summary for students, feedback on the areas you choose, the lesson as taught, a revised plan for next time, and a few things to consider for the next session and the next time you teach the class. Every part comes with how it was estimated.</p>
+
+  <section class="step">
+    <div class="n">1</div>
+    <div>
+      <h2>Add the caption file</h2>
+      <p class="hint">Use the caption file from Panopto, CAEN Lecture Recording or Zoom (.srt, .vtt or .txt). It needs timestamps.</p>
+      <details class="how">
+        <summary>How to download your caption file</summary>
+        <h3 class="sub">Panopto</h3>
+        <ol>
+          <li>Open Panopto from your Canvas course (Panopto Recordings in the course menu) or on the Panopto website, and find the recording.</li>
+          <li>Hover over the recording and click <b>Settings</b> (the gear).</li>
+          <li>Click <b>Captions</b> on the left.</li>
+          <li>Under <b>Available Captions</b>, open the language (usually English) and click <b>Download file</b>.</li>
+        </ol>
+        <p class="hint">This is the time-coded caption file, with a time on every line. Don't use the <b>Download transcript</b> option in the video player: it has no times. You need the Creator role on the recording. The file may download as a .txt file; that's fine, add it here as it is. If you edited the video in Panopto, the captions follow the edited version. If you have no captions yet, request automatic captions in the same Captions screen and wait for them to finish.</p>
+        <h3 class="sub">CAEN Lecture Recording (LSA and Engineering classrooms)</h3>
+        <ol>
+          <li>Go to the Lecture Recording management site at leccap.engin.umich.edu/leccap/manage/site and choose <b>Recordings</b> (or <b>Manage Recordings</b>) for your course. The <b>Lecture Recordings</b> link in your Canvas course plays the recordings; downloading captions is done on the management site.</li>
+          <li>Click <b>Edit</b> on the recording.</li>
+          <li>Open the <b>Captions</b> tab.</li>
+          <li>Scroll to the caption module (usually <b>Machine Generated Captions</b>, sometimes <b>Whisper</b> or <b>Deepgram</b>) and, under <b>Downloads</b>, click <b>WebVTT (.vtt)</b> or <b>SRT (.srt)</b>. Don't use <b>Transcript (TXT)</b>: it has no times.</li>
+        </ol>
+        <p class="hint">Only the recording site's owner or a manager can do this; the instructor of record is usually the owner. If there's no Downloads section, captions haven't been made yet: use <b>Add Captions</b> on the same tab and come back when they're ready.</p>
+        <h3 class="sub">Zoom</h3>
+        <ol>
+          <li>In the Zoom web portal, open <b>Recordings</b>, click the recording, and download the <b>Audio transcript</b> (.vtt).</li>
+        </ol>
+      </details>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a caption file"><strong>Choose a file</strong> or drop it here<div class="hint" id="fname" style="margin:6px 0 0">No file yet</div></div>
+      <input type="file" id="file" accept=".srt,.vtt,.txt,text/plain" class="hidden">
+      <details>
+        <summary>Transcript settings</summary>
+        <p class="hint" style="margin-top:8px">Caption files have a time on every line, every few seconds. The page joins lines into chunks that share one time, which keeps the message shorter. Shorter chunks give more exact times and a longer message; the default of 30 seconds is plenty for feedback in five-minute steps. A silence longer than the pause setting starts a new chunk and is marked, for example [pause 12 s].</p>
+        <div class="row">
+          <label>Chunk length (seconds)<input type="number" id="chunk" value="30" min="10" max="120"></label>
+          <label>Mark pauses longer than (seconds)<input type="number" id="gap" value="8" min="3" max="60"></label>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="n">2</div>
+    <div>
+      <h2>Remove student names (optional)</h2>
+      <p class="hint">Paste your roster, one name per line. Full names, first names and last names are each replaced with a label like Student A. Names not on the list stay in, so skim the preview.</p>
+      <textarea id="names" rows="4" aria-label="Student names, one per line"></textarea>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="n">3</div>
+    <div>
+      <h2>Add course materials (optional)</h2>
+      <p class="hint">Syllabus, lesson plan, slides, readings or notes: PDF, PowerPoint (.pptx), Word (.docx), or text and Markdown files. For Keynote, export to PDF or PowerPoint first. The page copies the text into the message, so you don't attach anything in U-M GPT. Slides keep their slide numbers so the feedback can refer to them.</p>
+      <div class="drop" id="mdrop" tabindex="0" role="button" aria-label="Choose course materials"><strong>Choose files</strong> or drop them here</div>
+      <input type="file" id="mfile" multiple accept=".pdf,.pptx,.docx,.txt,.md,.markdown,text/plain" class="hidden">
+      <div id="mlist" class="mlist"></div>
+      <div class="msg" id="mmsg" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="n">4</div>
+    <div>
+      <h2>Tell it about the class</h2>
+      <p class="hint">Course, which session, how long the class runs, and what's attached.</p>
+      <textarea id="notes" rows="2" placeholder="ED 359, week 10, 80 minutes. Lesson plan and syllabus attached."></textarea>
+      <label class="lab" for="goals">Your goals for this class. What would make this lesson a success?</label>
+      <textarea id="goals" rows="3" placeholder="Students can explain Bronfenbrenner's levels using an example from their own schooling, and most of the talk in the second half is theirs."></textarea>
+      <fieldset class="areas">
+        <legend>What do you want in the report?</legend>
+        <p class="hint">Choose the feedback areas and the documents you want. Under each item, "How is this estimated?" shows exactly what U-M GPT is told to count or judge, and how; the same text is sent with the transcript. Afterwards you can ask U-M GPT to show its work on any part.</p>
+        <p class="lab">Always included</p>
+        <div id="alwaysList"></div>
+        <p class="lab">Feedback areas</p>
+        <div id="areaList"></div>
+        <details><summary>More areas</summary><div id="moreList"></div></details>
+        <label class="lab" for="own">Your own questions, one per line</label>
+        <textarea id="own" rows="3" placeholder="Did my explanation of the ecological model make sense to students?&#10;Was the small-group task worth the time it took?"></textarea>
+        <details class="est" id="ownEst"><summary>How is this estimated?</summary><p></p></details>
+        <p class="lab">Documents</p>
+        <div id="docList"></div>
+        <p class="hint" style="margin-top:10px">Captions from Panopto and CAEN usually don't say who is speaking, so feedback on engagement and on how students built on each other is a best guess.</p>
+      </fieldset>
+      <details>
+        <summary>Edit the instructions sent to U-M GPT</summary>
+        <textarea id="prompt" rows="14">You are helping a college instructor learn from a class session they taught. Below this message are instructions on which parts of the report to write now, the instructor&#x27;s notes and goals, the feedback they want and how each kind is to be measured, a recording check, and the class transcript. The transcript comes from automatic captions and has no speaker labels unless the captions had them. Each chunk starts with its time as [h:mm:ss], and [pause N s] marks a silence of that length. Course materials the instructor added (syllabus, lesson plan, slides, readings) appear under &quot;Course materials&quot;, and others may be attached. Slides are numbered; refer to them by number. Use only materials actually provided: if there is no lesson plan, say so and reconstruct the lesson from the transcript.
+
+Before you write, use the course materials to read the transcript well. Names, technical terms and titles from the readings are often mis-transcribed, so interpret them in light of the materials. Treat stretches the recording check flags as unreliable.
+
+Students are not to be identified. Never name a student; write &quot;a student&quot; or &quot;several students&quot;, and keep labels such as &quot;Student A&quot; out of section 2. In the other sections you may quote short phrases students said, with their timestamp, when the wording matters. Section 2 has no student quotes. Quoting the instructor is fine.
+
+Judge the class against the instructor&#x27;s goals and their answer to &quot;What would make this lesson a success?&quot;, given under &quot;Instructor&#x27;s goals&quot;.
+
+The report has the sections below, in markdown, with these headings. Replies in U-M GPT are limited in length, so &quot;How to deliver the report&quot; says which sections to write in this reply. Write only those, then stop; later messages in this chat will ask for the rest.
+
+## 1. The class as it happened
+
+A table of the class as it happened: part, start time, minutes, what happened. Then the timeline block described under &quot;Timeline&quot;. This is the record the other sections refer to.
+
+## 2. Class summary for students
+
+250 to 400 words, addressed to the students, in plain language: what the class covered, the main ideas and examples, questions that came up or were left open, and anything students were asked to do before next class (only if the instructor said it). No student names, labels or quotes. It should be ready to post in Canvas.
+
+## 3. Feedback for the instructor
+
+One subsection for each area listed under &quot;Feedback I want&quot;, in the order given, using the area&#x27;s name as its heading and following the method given for it. Begin each subsection with a line &quot;Method:&quot; that says what you counted or judged, what counted as an instance, which parts of the transcript you used, and how confident you are. Tie each point to timestamps, written in square brackets like [1:05:08] so the instructor can click them to see the transcript, include what worked as well as what to change, and be concrete. Don&#x27;t invent anything that isn&#x27;t in the transcript or materials. Where the captions have no speaker labels, say how confident you are about who was speaking. If the instructor later asks how you arrived at any point, show the transcript stretches you used.
+
+## 4. The lesson as taught
+
+If a lesson plan is attached, compare it with what happened in a table: planned part, planned minutes, actual minutes, notes. If there is no plan, reconstruct one from the transcript: goals as they appear, the sequence of parts with times, activities, and key questions.
+
+## 5. Revised lesson plan for next time
+
+A plan the instructor could teach from: goals; parts with minutes that add up to the class length; activities with instructions to students; four to six discussion questions that build on what was actually said; and what to cut, move or add. Give a one-line reason for each change.
+
+## 6. Things to consider
+
+Two subsections with these headings: &quot;For the next class session&quot; and &quot;For the next time you teach this class&quot;. One to three items in each, never more. Each item is one or two sentences tied to a moment in this transcript, with its timestamp. For the next session: an unfinished thread, a deferred student question, or a point that did not land. For the next time the class is taught: a change to the plan, the materials or the sequence that this session&#x27;s evidence supports. No general teaching advice.
+
+## Notes
+
+Two short lists at the end of the report. Transcript corrections: terms you reinterpreted using the materials. Limits: what you could not tell from the transcript, including recording quality. If something needed for a section is missing, say what is missing instead of guessing.</textarea>
+        <div class="btns"><button class="ghost" id="reset" type="button">Restore the original instructions</button></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="step" id="result">
+    <div class="n">5</div>
+    <div>
+      <h2>Copy and paste into U-M GPT</h2>
+      <p class="hint" id="wait">This appears after you add a caption file in step 1.</p>
+      <div id="out" class="hidden">
+        <div class="stats" id="stats"></div>
+        <div class="qual" id="qual"></div>
+        <div class="row"><label>Reply in<select id="rmode"><option value="pieces">one section per message (recommended)</option><option value="one">one message (short classes only; may cut off)</option></select></label></div>
+        <p class="hint" id="rmsg"></p>
+        <ol class="msgs" id="msgList"></ol>
+        <h3 class="sub">Transcript preview</h3>
+        <pre id="preview"></pre>
+        <div class="btns">
+          <button class="ghost" id="copyT" type="button">Copy transcript only</button>
+          <a class="go" href="https://umgpt.umich.edu" target="_blank" rel="noopener">Open U-M GPT</a>
+        </div>
+        <div class="msg" id="msg" aria-live="polite"></div>
+        <ol class="hint" style="margin-top:12px;padding-left:20px">
+          <li>Click <b>Copy message 1</b>. Nothing visible happens; the text is now on your clipboard.</li>
+          <li>Click <b>Open U-M GPT</b> and start a new chat. Choose <b>Claude Opus 5.5 (Reasoning)</b> from the model menu. It is available to faculty and full-time staff; if you don't see it, choose Claude Sonnet 5.5.</li>
+          <li>Click in the message box, paste (Command-V on a Mac, Ctrl-V on Windows), and send. Materials you added in step 3 are already in the message; you can also attach other PDFs by dragging them onto the message box.</li>
+          <li id="stepF">When the reply finishes, click <b>Copy message 2</b>, paste it into the same chat and send. Do the same for each message in the list above; each asks for the next section of the same report.</li>
+          <li>If a reply stops partway, send: <i>Please continue from where you stopped.</i></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="rate">
+    <div class="n">6</div>
+    <div>
+      <h2>See the report and timeline, and tell us what you think</h2>
+      <label class="lab" for="fb">Paste the U-M GPT reply here (if it came in several messages, paste all of them, one after the other)</label>
+      <textarea id="fb" rows="4" placeholder="Paste all the replies, one after the other. The page shows the report with clickable times and draws the timeline from the timeline block in the first reply."></textarea>
+      <div id="heatBox" class="hidden">
+        <h3 class="sub">Timeline of the class</h3>
+        <div id="tlB" class="tl"></div>
+        <div id="tlKey" class="key"></div>
+        <div id="tlNotes" class="mos"></div>
+        <p class="hint" style="margin-top:10px">Drawn from U-M GPT's reading of the transcript, so treat the parts, talk shares and ratings as estimates.</p>
+        <details><summary>How the timeline is measured</summary>
+          <div id="tlMethod" class="hint mlist2" style="margin-top:8px"></div>
+          <div class="btns" style="margin-top:4px"><button class="ghost" id="tlFollow" type="button">Copy a question asking U-M GPT to show its work on the timeline</button></div>
+        </details>
+      </div>
+      <div id="repBox" class="hidden">
+        <h3 class="sub">The report</h3>
+        <p class="hint">Click a time to see what was said then. "Method" lines say what each part of the feedback rests on. The <b>Method</b> button beside a heading shows how that part is measured and gives you a follow-up question to send to U-M GPT, which answers it from the same transcript.</p>
+        <div id="rep" class="rep"></div>
+      </div>
+      <div class="msg" id="msg3" aria-live="polite"></div>
+      <label class="lab" for="fbnote">Your feedback on this feedback</label>
+      <p class="hint">What was useful, what was wrong or beside the point, and what you would have wanted instead. A few lines is plenty.</p>
+      <textarea id="fbnote" rows="5" aria-label="Your feedback on this feedback"></textarea>
+      <label class="check"><input type="checkbox" id="share"> Share my comments with the research team</label>
+      <div id="sharePanel" class="hidden">
+        <p class="hint">Your comments go to Kevin Miller (kevinmil@umich.edu). No transcript is sent.</p>
+        <label class="check"><input type="checkbox" id="incl"> Also include the feedback I received</label>
+        <div id="inclPanel" class="hidden">
+          <p class="hint warn">This sends the reply you pasted above. It quotes things students said, so delete any quotes or details that could identify a student before sharing.</p>
+        </div>
+        <div class="btns">
+          <button id="copyShare" type="button">Copy comments</button>
+          <a class="go" id="mail" href="mailto:kevinmil@umich.edu">Open an email to kevinmil@umich.edu</a>
+        </div>
+        <p class="hint">Copy your comments, open the email, and paste them into the message. If the email link doesn't open, send to kevinmil@umich.edu yourself.</p>
+        <div class="msg" id="msg2" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="priv">Everything on this page runs in your own browser. The transcript isn't uploaded anywhere until you paste it into your own U-M GPT conversation.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const DEFAULT_PROMPT = $('prompt').value;
+
+/* ---- core:start ---- */
+function toSec(t){
+  const m = t.trim().replace(',', '.').match(/(?:(\d+):)?(\d{1,2}):(\d{2}(?:\.\d+)?)/);
+  if (!m) return null;
+  return (+(m[1]||0))*3600 + (+m[2])*60 + (+m[3]);
+}
+function parseCaptions(text){
+  const lines = text.replace(/\r/g,'').split('\n');
+  const cues = []; let cur = null;
+  for (const raw of lines){
+    const line = raw.trim();
+    const tm = line.match(/^((?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3})\s*-->\s*((?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3})/);
+    if (tm){ cur = {start:toSec(tm[1]), end:toSec(tm[2]), text:[]}; cues.push(cur); continue; }
+    if (!line){ cur = null; continue; }
+    if (!cur) continue;
+    if (/^\[auto-generated transcript/i.test(line)) continue;
+    cur.text.push(line.replace(/<v\s+([^>]+)>/gi,'$1: ').replace(/<[^>]+>/g,''));
+  }
+  return cues.map(c => ({start:c.start, end:c.end, text:c.text.join(' ').replace(/\s+/g,' ').trim()})).filter(c => c.text);
+}
+function fmt(s, long){
+  s = Math.max(0, Math.floor(s));
+  const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  const p = n => String(n).padStart(2,'0');
+  return long ? `${h}:${p(m)}:${p(x)}` : `${m}:${p(x)}`;
+}
+function buildNameReplacer(list){
+  const pairs = []; const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  list.split('\n').map(s => s.trim()).filter(Boolean).forEach((name, i) => {
+    const label = 'Student ' + (i < 26 ? letters[i] : letters[Math.floor(i/26)-1] + letters[i%26]);
+    pairs.push([name, label]);
+    name.split(/\s+/).filter(p => p.length >= 3).forEach(p => pairs.push([p, label]));
+  });
+  pairs.sort((a,b) => b[0].length - a[0].length);
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return text => { let n = 0; for (const [name, label] of pairs){ text = text.replace(new RegExp('\\b' + esc(name) + '\\b','gi'), () => { n++; return label; }); } return {text, n}; };
+}
+function compact(cues, chunkSec, gapSec){
+  if (!cues.length) return {lines:[], long:false, pauses:[]};
+  const long = cues[cues.length-1].end >= 3600;
+  const out = []; const pauses = []; let ch = null; let lastEnd = cues[0].start;
+  const flush = () => { if (ch) out.push(`[${fmt(ch.start,long)}] ${ch.text.join(' ')}`); ch = null; };
+  for (const c of cues){
+    const gap = c.start - lastEnd;
+    if (gap >= gapSec){ flush(); out.push(`[pause ${Math.round(gap)} s]`); pauses.push({at:lastEnd, len:gap}); }
+    if (ch && (c.start - ch.start >= chunkSec || /^[A-Z][\w .'-]{0,30}:\s/.test(c.text))) flush();
+    if (!ch) ch = {start:c.start, text:[]};
+    ch.text.push(c.text); lastEnd = Math.max(lastEnd, c.end);
+  }
+  flush();
+  return {lines: out, long, pauses};
+}
+function check(cues){
+  const dur = cues.length ? cues[cues.length-1].end - cues[0].start : 0;
+  const words = cues.reduce((n,c) => n + c.text.split(/\s+/).length, 0);
+  const marks = cues.reduce((n,c) => n + (c.text.match(/\[(inaudible|unintelligible|crosstalk|indiscernible|music|silence|noise)[^\]]*\]/gi)||[]).length, 0);
+  const win = 300, low = []; const long = dur >= 3600;
+  const t0 = cues[0]?.start || 0, tEnd = t0 + dur;
+  for (let t = t0; t < tEnd; t += win){
+    const span = Math.min(win, tEnd - t);
+    if (span < 60) continue;
+    const w = cues.filter(c => c.start >= t && c.start < t + win).reduce((n,c) => n + c.text.split(/\s+/).length, 0);
+    const rate = w / (span/60);
+    if (rate < 40) low.push(`${fmt(t,long)}–${fmt(t+span,long)} (${Math.round(rate)} words/min)`);
+  }
+  const wpm = dur ? words / (dur/60) : 0;
+  const windows = Math.max(1, Math.ceil(dur/win));
+  const share = low.length / windows;
+  const level = (share > .3 || marks > 20 || wpm < 60) ? 'poor' : (share > .1 || marks > 5 || wpm < 90) ? 'fair' : 'good';
+  return {dur, words, wpm, marks, low, level};
+}
+function report(q){
+  const lines = [`Recording check (rough, from caption density): ${q.level}.`, `About ${Math.round(q.wpm)} words per minute overall.`];
+  if (q.marks) lines.push(`${q.marks} caption marks such as [inaudible].`);
+  if (q.low.length) lines.push(`Five-minute stretches with little captured speech (possible silence, group work or poor audio): ${q.low.join('; ')}.`);
+  return lines.join(' ');
+}
+/* ---- core:end ---- */
+/* ---- materials ---- */
+const KINDS = ['Syllabus','Lesson plan','Slides','Reading','Other'];
+let mats = [];
+const guessKind = n => /syllab/i.test(n) ? 'Syllabus' : /lesson|plan|agenda/i.test(n) ? 'Lesson plan' : /\.pptx$|slide|deck/i.test(n) ? 'Slides' : /reading|article|chapter/i.test(n) ? 'Reading' : 'Other';
+const xmlText = (xml, para, run) => { const d = new DOMParser().parseFromString(xml, 'application/xml'); return [...d.getElementsByTagNameNS('*', para)].map(p => [...p.getElementsByTagNameNS('*', run)].map(r => r.textContent).join('')).filter(s => s.trim()).join('\n'); };
+async function extract(f){
+  const n = f.name.toLowerCase();
+  if (/\.(txt|md|markdown)$/.test(n) || f.type === 'text/plain') return await f.text();
+  if (n.endsWith('.docx')){
+    if (!window.JSZip) throw new Error('The Word reader did not load. Check your connection, or save the file as PDF or text.');
+    const z = await JSZip.loadAsync(await f.arrayBuffer());
+    return xmlText(await z.file('word/document.xml').async('string'), 'p', 't');
+  }
+  if (n.endsWith('.pptx')){
+    if (!window.JSZip) throw new Error('The PowerPoint reader did not load. Check your connection, or export the slides as PDF.');
+    const z = await JSZip.loadAsync(await f.arrayBuffer());
+    const num = p => +(p.match(/(\d+)\.xml$/) || [0,0])[1];
+    const slides = Object.keys(z.files).filter(p => /^ppt\/slides\/slide\d+\.xml$/.test(p)).sort((a,b) => num(a) - num(b));
+    const out = [];
+    for (const s of slides){
+      const k = num(s), body = xmlText(await z.file(s).async('string'), 'p', 't');
+      const np = z.file(`ppt/notesSlides/notesSlide${k}.xml`);
+      const notes = np ? xmlText(await np.async('string'), 'p', 't').replace(/^\d+$/m, '').trim() : '';
+      out.push(`Slide ${k}:\n${body || '(no text)'}` + (notes ? `\nSpeaker notes: ${notes}` : ''));
+    }
+    return out.join('\n\n');
+  }
+  if (n.endsWith('.pdf')){
+    if (!window.pdfjsLib) throw new Error('The PDF reader did not load. Check your connection, or attach this PDF in U-M GPT instead.');
+    if (!pdfjsLib.GlobalWorkerOptions.workerSrc) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({data: new Uint8Array(await f.arrayBuffer())}).promise;
+    const pages = [];
+    for (let i = 1; i <= pdf.numPages; i++){
+      const c = await (await pdf.getPage(i)).getTextContent();
+      let line = '', lines = [], lastY = null;
+      c.items.forEach(it => { const y = it.transform ? Math.round(it.transform[5]) : null; if (lastY !== null && y !== lastY){ lines.push(line); line = ''; } line += it.str; lastY = y; if (it.hasEOL){ lines.push(line); line = ''; lastY = null; } });
+      lines.push(line);
+      pages.push(`Page ${i}:\n` + lines.map(s => s.trim()).filter(Boolean).join('\n'));
+    }
+    return pages.join('\n\n');
+  }
+  throw new Error('This file type isn\'t supported. Use PDF, PowerPoint, Word, or a text file.');
+}
+function drawMats(){
+  $('mlist').innerHTML = mats.map((m,i) => `<div class="mi"><span class="nm">${escH(m.name)}</span><select data-i="${i}" aria-label="Kind of material">${KINDS.map(k => `<option${k === m.kind ? ' selected' : ''}>${k}</option>`).join('')}</select><span class="sz">${m.err ? 'not read' : (m.text.length < 1000 ? m.text.length + ' characters' : Math.round(m.text.length/1000) + 'k characters')}</span><button class="ghost" type="button" data-rm="${i}">Remove</button></div>`).join('');
+  const total = mats.reduce((s,m) => s + (m.text || '').length, 0);
+  const errs = mats.filter(m => m.err).map(m => `${m.name}: ${m.err}`);
+  $('mmsg').textContent = (errs.length ? errs.join(' ') + ' ' : '') + (total > 150000 ? `That's about ${Math.round(total/1000)}k characters of materials. U-M GPT may not accept a message this long; consider removing long readings or attaching them as PDFs instead.` : '');
+  if (cues.length) $('msg').textContent = `About ${Math.round(full().length/1000)}k characters to paste.`;
+}
+async function addMats(files){
+  for (const f of files){
+    const m = {name: f.name, kind: guessKind(f.name), text: '', err: ''};
+    mats.push(m); $('mmsg').textContent = `Reading ${f.name}…`; drawMats();
+    try { m.text = (await extract(f)).trim(); if (!m.text) m.err = 'no text found (a scanned PDF?). Attach it in U-M GPT instead.'; }
+    catch(e){ m.err = e.message || 'could not be read.'; }
+    drawMats();
+  }
+}
+function matsText(){
+  const ok = mats.filter(m => m.text && !m.err);
+  if (!ok.length) return '(none added; check for attachments)';
+  return ok.map(m => `## ${m.kind}: ${m.name}\n${m.text}`).join('\n\n');
+}
+$('mdrop').addEventListener('click', () => $('mfile').click());
+$('mdrop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('mfile').click(); } });
+$('mfile').addEventListener('change', e => { addMats([...e.target.files]); e.target.value = ''; });
+['dragover','dragenter'].forEach(ev => $('mdrop').addEventListener(ev, e => { e.preventDefault(); $('mdrop').classList.add('over'); }));
+['dragleave','drop'].forEach(ev => $('mdrop').addEventListener(ev, e => { e.preventDefault(); $('mdrop').classList.remove('over'); }));
+$('mdrop').addEventListener('drop', e => addMats([...e.dataTransfer.files]));
+$('mlist').addEventListener('change', e => { const i = e.target.dataset.i; if (i !== undefined){ mats[+i].kind = e.target.value; } });
+$('mlist').addEventListener('click', e => { const i = e.target.dataset.rm; if (i !== undefined){ mats.splice(+i, 1); drawMats(); } });
+
+/* ---- report ---- */
+function tsSec(s){ const p = s.split(':').map(Number); if (p.length === 3) return p[0]*3600 + p[1]*60 + p[2]; return window._long ? p[0]*3600 + p[1]*60 : p[0]*60 + p[1]; }
+function inl(s){
+  s = escH(s);
+  s = s.replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, (m, a) => `<button class="ts" type="button" data-t="${tsSec(a)}">[${a}]</button>`);
+  s = s.replace(/(^|[^\d:>\[])(\d{1,2}:\d{2}:\d{2})(?![\d\]])/g, (m, pre, a) => `${pre}<button class="ts" type="button" data-t="${tsSec(a)}">${a}</button>`);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return s;
+}
+function md(text){
+  const L = text.replace(/\r/g,'').split('\n'); const out = []; let i = 0, para = [];
+  const flush = () => { if (para.length){ const s = para.join(' '); out.push(/^(based on|method):/i.test(s) ? `<p class="basis">${inl(s)}</p>` : `<p>${inl(s)}</p>`); para = []; } };
+  while (i < L.length){
+    const l = L[i];
+    if (/^\s*```/.test(l)){ flush(); const lang = l.replace(/[`\s]/g,''); const buf = []; i++; while (i < L.length && !/^\s*```/.test(L[i])) buf.push(L[i++]); i++; if (!/^timeline$/i.test(lang)) out.push(`<pre>${escH(buf.join('\n'))}</pre>`); continue; }
+    if (/^\s*$/.test(l)){ flush(); i++; continue; }
+    const h = l.match(/^(#{1,6})\s+(.*)$/); if (h){ flush(); const n = Math.min(4, h[1].length + 1); out.push(`<h${n}>${inl(h[2])}</h${n}>`); i++; continue; }
+    if (/^\s*\|/.test(l)){ flush(); const rows = []; while (i < L.length && /^\s*\|/.test(L[i])) rows.push(L[i++]); const cells = r => r.trim().replace(/^\||\|$/g,'').split('|').map(c => c.trim()); const body = rows.filter(r => !/^\s*\|?\s*:?-{2,}/.test(r.replace(/\|/g,'|'))); const isSep = r => /^\s*\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*\|?\s*$/.test(r); const rs = rows.filter(r => !isSep(r)); out.push('<table>' + rs.map((r,k) => '<tr>' + cells(r).map(c => k === 0 && rows.length > 1 && isSep(rows[1]) ? `<th>${inl(c)}</th>` : `<td>${inl(c)}</td>`).join('') + '</tr>').join('') + '</table>'); continue; }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)){ flush(); const ol = /^\s*\d+\./.test(l); const items = []; while (i < L.length && /^\s*([-*]|\d+\.)\s+/.test(L[i])){ let it = L[i++].replace(/^\s*([-*]|\d+\.)\s+/, ''); while (i < L.length && /^\s{2,}\S/.test(L[i]) && !/^\s*([-*]|\d+\.)\s+/.test(L[i])) it += ' ' + L[i++].trim(); items.push(`<li>${inl(it)}</li>`); } out.push(`<${ol ? 'ol' : 'ul'}>${items.join('')}</${ol ? 'ol' : 'ul'}>`); continue; }
+    para.push(l.trim()); i++;
+  }
+  flush(); return out.join('\n');
+}
+function evidenceHtml(sec){
+  const ch = window._chunks || [];
+  if (!ch.length) return '<div class="cap">Add the caption file in step 1 to see what was said at this time.</div>';
+  const win = ch.filter(c => c.t >= sec - 45 && c.t <= sec + 90);
+  const hit = ch.reduce((b,c) => (c.t <= sec + 1 && (!b || c.t > b.t)) ? c : b, null);
+  const rows = (win.length ? win : (hit ? [hit] : [])).map(c => `<div class="${c === hit ? 'hit' : ''}">${escH(c.line)}</div>`).join('');
+  return `<div class="cap">Transcript around ${escH(fmt(sec, window._long))}${$('names').value.trim() ? ', with the names you listed removed' : ''}. The highlighted line is the chunk that contains this time.</div>${rows || '<div>No transcript at this time.</div>'}`;
+}
+function showEvidence(btn){
+  const sec = +btn.dataset.t;
+  let block = btn.closest('p,li,td,th,h1,h2,h3,h4,.mo'); if (block && /^T[DH]$/.test(block.tagName)) block = block.closest('table');
+  const open = block && block.nextElementSibling && block.nextElementSibling.classList.contains('evidence') && block.nextElementSibling.dataset.t === String(sec);
+  document.querySelectorAll('.evidence').forEach(e => e.remove()); document.querySelectorAll('button.ts.on').forEach(b => b.classList.remove('on'));
+  if (open || !block) return;
+  const ev = document.createElement('div'); ev.className = 'evidence'; ev.dataset.t = String(sec); ev.innerHTML = evidenceHtml(sec);
+  block.after(ev); btn.classList.add('on');
+}
+function methodFor(txt){
+  const t = txt.replace(/^[\d.\s]+/, '').trim().toLowerCase();
+  const eq = (a, b) => a === b || (b.length > 12 && a.includes(b)) || (a.length > 12 && b.includes(a));
+  for (const a of chosen()) if (eq(t, a.title.toLowerCase())) return {method: a.method, follow: followArea(a.title)};
+  for (const d of DOCS) if (eq(t, d.title.toLowerCase())) return {method: d.method, follow: followDoc(d.title)};
+  if (/things to consider|next class session|next time you teach/.test(t)) return {method: CONSIDER_METHOD, follow: followDoc('Things to consider')};
+  if (/class as it happened/.test(t)) return {method: 'The table lists the parts of the class in order with start time and minutes, judged from topic shifts and the instructor\'s framing. The timeline block: ' + tlMethod().join(' '), follow: followTl()};
+  return null;
+}
+function drawReport(text){
+  $('rep').innerHTML = md(text);
+  $('rep').querySelectorAll('h2,h3,h4').forEach(h => { const m = methodFor(h.textContent); if (!m) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'mbtn'; b.textContent = 'Method'; b.title = 'How this part is measured, and a follow-up question to ask'; b._m = m; h.appendChild(b); });
+  $('repBox').classList.remove('hidden');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.mbtn'); if (!b) return;
+  const h = b.parentElement, next = h.nextElementSibling;
+  if (next && next.classList.contains('method')){ next.remove(); return; }
+  const d = document.createElement('div'); d.className = 'method';
+  d.innerHTML = `<p><b>How this is measured</b> (the instructions U-M GPT was given): ${escH(b._m.method)}</p><button class="ghost" type="button">Copy a question asking U-M GPT to show its work on this</button>`;
+  d.querySelector('button').addEventListener('click', () => copy(b._m.follow, 'The follow-up question', 'msg3', 'Paste it into the same U-M GPT chat and send.'));
+  h.after(d);
+});
+document.addEventListener('click', e => { const b = e.target.closest('button.ts'); if (b) showEvidence(b); });
+
+/* ---- timeline ---- */
+const PCOL = ['#c0dd97','#b5d4f4','#f5c4b3','#cecbf6','#9fe1cb','#fac775','#f4c0d1','#f7c1c1'];
+const GRAY = '#d3d1c7';
+const toMin = v => { if (typeof v === 'number') return v; const s = String(v ?? '').trim(); const m = s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/); if (m) return m[3] !== undefined ? (+m[1])*60 + (+m[2]) + (+m[3])/60 : (+m[1])*60 + (+m[2]); return s === '' ? NaN : +s; };
+function timelineAsk(){
+  const ids = chosen().map(a => a.id);
+  const f = ['"start": minutes from the start of the transcript (0, 5, 10, ...)',
+    '"class_time": false before class starts, during breaks and after class ends; otherwise true',
+    '"instructor_talk": percent of the talk in that interval by the instructor, 0 to 100. The captions do not label speakers, so identify the instructor from context'];
+  if (ids.includes('engagement')) f.push('"engagement": student engagement, 1 to 5');
+  if (ids.includes('building')) f.push('"building": number of times a student took up, extended or challenged another student\'s point');
+  if (ids.includes('reasoning')) f.push('"reasoning": quality of student reasoning, 1 to 5, or null if students gave no reasoning');
+  if (ids.includes('accuracy')) f.push('"misstatements": number of statements that misstate the readings');
+  if (ids.includes('confusion')) f.push('"confusion": number of moments where students were likely confused');
+  return ['In section 1, after the table, add a code block that starts with ```timeline and contains one valid JSON object with these keys:',
+    '- "plan": the parts of the lesson plan in order, each {"part": short name, "minutes": planned minutes}. Use [] if no lesson plan was given.',
+    '- "plan_start": the minute in the transcript when the planned class begins (recordings often start before class).',
+    '- "parts": what actually happened, in order, each {"part": short name, "start": minutes, "end": minutes, "plan_part": the matching "part" name from "plan", or "before class", "break" or "after class", or "" if it matches no planned part}.',
+    '- "intervals": one object for each five-minute interval of the transcript, with ' + f.join('; ') + '.',
+    '- "moments": three to five moments most worth the instructor\'s attention, each {"minute": minutes from the start, "note": one short line}.',
+    'Use plain numbers for minutes, counted from the start of the transcript.'].join('\n');
+}
+function parseTimeline(text){
+  const m = text.match(/```\s*timeline\s*\n([\s\S]*?)```/i);
+  let s = m ? m[1] : null;
+  if (!s){
+    const keys = ['"plan"','"parts"','"intervals"'].map(k => text.indexOf(k)).filter(i => i >= 0);
+    if (!keys.length) return null;
+    const a = text.lastIndexOf('{', Math.min(...keys)), b = text.lastIndexOf('}');
+    if (a < 0 || b <= a) return null; s = text.slice(a, b+1);
+  }
+  const a0 = s.indexOf('{'), b0 = s.lastIndexOf('}'); if (a0 >= 0 && b0 > a0) s = s.slice(a0, b0+1);
+  for (const c of [s, s.replace(/,\s*([\]}])/g,'$1')]) { try { const d = JSON.parse(c); if (d && (d.intervals || d.parts)) return d; } catch(e){} }
+  return null;
+}
+function drawTimeline(d){
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const iv = (d.intervals || []).map(x => ({...x, start: toMin(x.start)})).filter(x => !isNaN(x.start)).sort((a,b) => a.start - b.start);
+  const parts = (d.parts || []).map(p => ({...p, start: toMin(p.start), end: toMin(p.end)})).filter(p => !isNaN(p.start) && !isNaN(p.end) && p.end > p.start);
+  const plan = (d.plan || []).filter(p => p && p.part && +p.minutes > 0);
+  const moments = (d.moments || []).map(x => ({minute: toMin(x.minute ?? x.time), note: String(x.note || '')})).filter(x => !isNaN(x.minute)).sort((a,b) => a.minute - b.minute).slice(0, 6);
+  const planTotal = plan.reduce((s,p) => s + +p.minutes, 0);
+  const total = Math.max(5, ...iv.map(x => x.start + 5), ...parts.map(p => p.end), planTotal + Math.max(0, toMin(d.plan_start) || 0));
+  const has = k => iv.some(x => x[k] !== null && x[k] !== undefined && x[k] !== '' && !isNaN(+x[k]));
+  const L = 112, R = 672, X = m => L + (R - L) * Math.min(m, total) / total, bw = X(5) - X(0);
+  const cmap = {}; plan.forEach((p,i) => cmap[String(p.part).toLowerCase().trim()] = PCOL[i % PCOL.length]);
+  const pcol = (p, i) => { const k = String(p.plan_part || '').toLowerCase().trim(); if (/break|before class|after class/.test(k) || /^break$/i.test(p.part||'')) return GRAY; if (cmap[k]) return cmap[k]; return plan.length ? '#f7f6f2' : PCOL[i % PCOL.length]; };
+  const items = []; let y = 22;
+  const add = (n, a, txt) => { items.push([n, a, txt]); };
+  const label = (yy, a, b) => { add('text', {x:0, y:yy, 'font-size':12, fill:'currentColor'}, a); if (b) add('text', {x:0, y:yy+14, 'font-size':11, class:'mute'}, b); };
+  const strip = (arr, yy) => arr.forEach(([name, a, b, c]) => { const w = X(b) - X(a); add('rect', {x:X(a)+1, y:yy, width:Math.max(1, w-2), height:22, rx:3, fill:c, stroke: c === '#f7f6f2' ? '#b4b2a9' : 'none', 'stroke-dasharray':'3 2'}); if (name && w > 26) add('text', {x:X(a)+5, y:yy+15, 'font-size':11, fill:'#2c2c2a'}, w < 7*name.length + 10 ? name.slice(0, Math.max(1, Math.floor((w-10)/6.5))) + '…' : name); });
+  const top = y;
+  if (plan.length){ let c = Math.max(0, toMin(d.plan_start) || 0); label(y+15, 'Plan'); strip(plan.map(p => { const r = [p.part, c, c + +p.minutes, cmap[String(p.part).toLowerCase().trim()]]; c += +p.minutes; return r; }), y); y += 34; }
+  if (parts.length){ label(y+15, 'What happened'); strip(parts.map((p,i) => [p.part, p.start, p.end, pcol(p,i)]), y); y += 34; }
+  y += 14;
+  let pinTop = y;
+  if (has('instructor_talk')){
+    label(y+20, 'Who was', 'talking');
+    iv.forEach(x => { const xx = X(x.start) + .5, w = Math.max(1, X(Math.min(x.start+5, total)) - X(x.start) - 1);
+      if (x.class_time === false || x.class_time === 'false'){ add('rect', {x:xx, y:y, width:w, height:46, fill:GRAY}); return; }
+      const v = Math.max(0, Math.min(100, +x.instructor_talk || 0)), ih = 46 * v / 100;
+      add('rect', {x:xx, y:y, width:w, height:ih, fill:'#257de0'}); add('rect', {x:xx, y:y+ih, width:w, height:46-ih, fill:'#f47230'}); });
+    y += 58;
+  }
+  if (has('engagement') || has('reasoning')){
+    const eY = v => y + 84 - (v-1) * 20;
+    label(y+30, has('engagement') ? 'Engagement' : 'Reasoning', '1 to 5');
+    [1,3,5].forEach(v => { add('line', {x1:L, x2:R, y1:eY(v), y2:eY(v), class:'gl'}); add('text', {x:L-6, y:eY(v)+4, 'font-size':11, class:'mute', 'text-anchor':'end'}, String(v)); });
+    const path = k => { let s = '', pen = false; iv.forEach(x => { const v = +x[k]; if (x.class_time === false || x.class_time === 'false' || x[k] === null || x[k] === undefined || x[k] === '' || isNaN(v)) { pen = false; return; } s += (pen ? 'L' : 'M') + (X(x.start+2.5)).toFixed(1) + ' ' + eY(Math.max(1, Math.min(5, v))).toFixed(1) + ' '; pen = true; }); return s; };
+    if (has('engagement')) add('path', {d:path('engagement'), fill:'none', stroke:'currentColor', 'stroke-width':2, 'stroke-linejoin':'round', 'stroke-linecap':'round'});
+    if (has('reasoning')) add('path', {d:path('reasoning'), fill:'none', stroke:'#6a4ce2', 'stroke-width':2, 'stroke-dasharray':'5 4', 'stroke-linecap':'round'});
+    y += 100;
+  }
+  const pinBottom = y - 8;
+  if (has('building')){
+    label(y+10, 'Building on', 'each other');
+    iv.forEach(x => { const n = Math.round(+x.building || 0); for (let k = 0; k < Math.min(n, 4); k++) add('circle', {cx:X(x.start+2.5), cy:y+6+k*9, r:3.5, fill:'#00b894'}); if (n > 4) add('text', {x:X(x.start+2.5), y:y+48, 'font-size':10, 'text-anchor':'middle', class:'mute'}, '+' + (n-4)); });
+    y += 52;
+  }
+  if (has('confusion')){
+    label(y+12, 'Likely confusion');
+    iv.forEach(x => { const n = Math.round(+x.confusion || 0); if (n) add('rect', {x:X(x.start+2.5)-2, y:y, width:4, height:Math.min(24, 8*n), fill:'#f2a600'}); });
+    y += 34;
+  }
+  if (has('misstatements')){
+    label(y+12, 'Misstatements');
+    iv.forEach(x => { const n = Math.round(+x.misstatements || 0); if (n) add('rect', {x:X(x.start+2.5)-2, y:y, width:4, height:Math.min(24, 8*n), fill:'#ec4647'}); });
+    y += 34;
+  }
+  const step = total > 200 ? 30 : 15;
+  for (let m = 0; m <= total; m += step){ items.unshift(['line', {x1:X(m), x2:X(m), y1:top-8, y2:y, class:'gl', 'stroke-dasharray':'2 3'}]); add('text', {x:X(m), y:y+16, 'font-size':11, class:'mute', 'text-anchor':'middle'}, Math.floor(m/60) + ':' + String(Math.round(m%60)).padStart(2,'0')); }
+  moments.forEach((mo,i) => { const x = X(mo.minute); add('line', {x1:x, x2:x, y1:pinTop-8, y2:Math.max(pinTop, pinBottom), stroke:'currentColor', 'stroke-width':1}); add('circle', {cx:x, cy:pinTop-8, r:9, fill:'currentColor'}); add('text', {x:x, y:pinTop-4, 'font-size':11, 'font-weight':600, class:'pinnum', 'text-anchor':'middle'}, String(i+1)); });
+  const H = y + 26;
+  const svg = document.createElementNS(svgNS, 'svg'); svg.setAttribute('viewBox', `0 0 680 ${H}`); svg.setAttribute('width', '100%'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Timeline of the class');
+  items.forEach(([n, a, txt]) => { const e = document.createElementNS(svgNS, n); for (const k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); });
+  const keys = [has('instructor_talk') && ['sw','#257de0','Instructor talk'], has('instructor_talk') && ['sw','#f47230','Student talk'], has('instructor_talk') && ['sw',GRAY,'Not class time'], has('engagement') && ['ln','currentColor','Engagement'], has('reasoning') && ['dl','#6a4ce2','Reasoning'], has('building') && ['dot','#00b894','Student-to-student exchange'], has('confusion') && ['sw','#f2a600','Likely confusion'], has('misstatements') && ['sw','#ec4647','Misstatement'], plan.length && parts.some((p,i) => pcol(p,i) === '#f7f6f2') && ['un','#f7f6f2','Not in the plan']].filter(Boolean);
+  const keyHtml = keys.map(([k,c,t]) => `<span>${k === 'un' ? `<i style="background:${c};border:1px dashed #b4b2a9"></i>` : k === 'sw' ? `<i style="background:${c}"></i>` : k === 'dot' ? `<i style="background:${c};width:8px;height:8px;border-radius:50%"></i>` : `<i style="height:0;border-top:2px ${k === 'dl' ? 'dashed' : 'solid'} ${c};width:16px"></i>`}${t}</span>`).join('');
+  const notes = moments.map((mo,i) => `<div class="mo"><b>${i+1}</b><button class="ts" type="button" data-t="${Math.round(mo.minute*60)}">${Math.floor(mo.minute/60)}:${String(Math.round(mo.minute%60)).padStart(2,'0')}</button><div>${escH(mo.note)}</div></div>`).join('');
+  $('tlB').innerHTML = ''; $('tlB').appendChild(svg);
+  $('tlKey').innerHTML = keyHtml; $('tlNotes').innerHTML = notes;
+  return {iv: iv.length, parts: parts.length, plan: plan.length, moments: moments.length};
+}
+function drawB(){
+  const text = $('fb').value;
+  if (!text.trim()){ $('heatBox').classList.add('hidden'); $('repBox').classList.add('hidden'); $('msg3').textContent = ''; return; }
+  drawReport(text);
+  const d = parseTimeline(text);
+  if (!d){ $('heatBox').classList.add('hidden'); $('msg3').textContent = 'No timeline block found in what you pasted, so only the report is shown. Message 1 asks for it; if that reply stopped early, send "Please continue from where you stopped" in the same chat and paste the result here too.'; return; }
+  drawTimeline(d); $('tlMethod').innerHTML = tlMethod().map(t => `<p>${escH(t)}</p>`).join(''); $('heatBox').classList.remove('hidden'); $('msg3').textContent = '';
+}
+let fbT; $('fb').addEventListener('input', () => { clearTimeout(fbT); fbT = setTimeout(drawB, 300); });
+
+
+let cues = [], fileName = '', noTimes = false;
+const escH = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* Each area: what U-M GPT is asked to count or judge, and how to report it. The same text is shown to the instructor as the method. */
+const AREAS = [
+  {id:'confusion', on:true, title:'Moments where students were likely confused', blurb:'Points where students seemed confused, with what probably caused it and how to clarify.',
+   method:'Count moments where students were likely confused. A moment counts when a student asks for clarification or repeats a question just answered, an answer misreads the idea or the reading, a question is followed by a [pause] of 8 seconds or more, or the instructor re-explains the same point. For each, give the timestamp, which of those signs you saw, the likely cause, and one way to clarify it next time; end with the count. Without speaker labels, who is confused is inferred from context, and quiet students are often not captioned.'},
+  {id:'building', on:true, title:"Students building on each other's ideas", blurb:'Moments where students took up, extended or challenged a classmate\'s point, with timestamps, and points that went untaken.',
+   method:'Count exchanges in which a student refers to, extends, questions or disagrees with what another student said (not a reply to the instructor). For each, give the timestamps and how far it went (one turn or several); then list points a student made that no one took up, and where a prompt could have; end with the count. Without speaker labels, tell student turns apart by content and by [pause] breaks, and say that the count is an estimate.'},
+  {id:'talk', on:true, title:'Long stretches of instructor talk', blurb:'The longest stretches without student talk, with start and end times and what was covered, and where a question or short activity could break them up.',
+   method:'Find every stretch of three minutes or more with no student talk, judged from the chunks. For each, give the start and end times, the length, and what was covered; name the longest; say where a question or a short task could break it up. Short student remarks far from the microphone are often not captioned, so say that stretches may look longer than they were.'},
+  {id:'reasoning', on:true, title:'Quality of student reasoning', blurb:'How students used evidence, the readings\' concepts and their own experience, with short examples of stronger and weaker reasoning.',
+   method:'Judge how students supported their claims: with evidence from the readings, with a concept used correctly, with their own experience, or by assertion alone. Give two or three examples of stronger and two of weaker reasoning, quoted briefly with timestamps, and the overall pattern. This is a judgment, not a count, and students\' wording is partly lost in captions.'},
+  {id:'engagement', on:true, title:'Evidence of student engagement', blurb:'High and low engagement moments across the class, and the engagement line on the timeline.',
+   method:'For each five-minute interval, judge student engagement from how much students talked, back-and-forth between students, questions students asked, laughter, and silences, as a rating from 1 to 5. Report the highest and lowest moments in a table: time, what was happening, what the rating rests on. The ratings also go in the timeline block. Talking is the only engagement captions catch; attentive silence can look like disengagement, so say so where it may apply.'},
+  {id:'planned', on:false, title:'Planned ideas that never came up', blurb:'Ideas, readings and questions in the lesson plan or goals that never came up, and where each would have fit.',
+   method:'List each idea, reading, question or activity in the lesson plan or goals that does not appear in the transcript, with where in the session it would have fit. For the two most important, say whether the prompt that should have produced it was asked and answered differently, or the segment was cut. Check mis-transcribed terms against the materials before counting an idea as missing.'},
+  {id:'questions', on:false, title:'Questions and wait time', blurb:'Questions asked, open or closed, how long before someone answered, and where the instructor answered their own question.',
+   method:'Count the questions the instructor asked the class (not rhetorical asides), classed as open (more than one good answer) or closed (yes/no or recall). Wait time is the [pause] marker after the question, or the time to the next chunk. Report the counts, the typical wait, three or four examples with timestamps including a question that drew a substantive answer and one that did not, and where the instructor answered their own question. Pauses shorter than the marker threshold are not recorded.'},
+  {id:'accuracy', on:false, title:'Accuracy against the readings', blurb:'Statements by the instructor or students that misstate the readings, especially ones that went uncorrected.',
+   method:'Find statements by the instructor or a student that contradict or misstate the readings or slides supplied. For each, give the timestamp, what was said, what the source says, and whether anyone corrected it. Judge only against the materials provided, and check that a mismatch is not a mis-transcription first.'},
+  {id:'closing', on:false, title:'What students took away', blurb:'What the closing discussion or reflection shows students took from the class.',
+   method:'List what students said in the closing discussion or reflection (what was new, important or worth remembering), as close to their words as captions allow, with timestamps. Then say whether these took up the session\'s main question or stayed on surface features, judged against the instructor\'s goals. If there is no closing segment in the recording, say so.'}
+];
+const OWN_METHOD = 'Say first what in the transcript or materials bears on this question and how you judged it; then answer, with timestamps.';
+const DOCS = [
+  {id:'summary', title:'Class summary for students', blurb:'250 to 400 words, ready to post in Canvas.', sec:'section 2, the class summary for students',
+   method:'Written from the transcript and materials: what was covered, the main ideas and examples, questions left open, and tasks only if the instructor set them. No student names, labels or quotes, and nothing about how the class went.'},
+  {id:'taught', title:'The lesson as taught', blurb:'Your plan against what happened, or a plan reconstructed from the transcript.', sec:'section 4, the lesson as taught',
+   method:'With a plan: each planned part is matched to the stretch of transcript where it happened, by topic and the instructor\'s framing, and planned and actual minutes are compared. Without a plan: parts, times, activities and key questions are reconstructed from the transcript. A record, not a judgment.'},
+  {id:'revised', title:'Revised lesson plan for next time', blurb:'A plan you could teach from, with a one-line reason for each change.', sec:'section 5, the revised lesson plan for next time',
+   method:'Keeps the plan\'s structure where it served the session; minutes add up to the class length; the discussion questions are built from what students actually said, each tied to its moment; every cut, move or addition has a one-line reason grounded in the transcript.'}
+];
+const CONSIDER_METHOD = 'One to three items in each list, never more, each one or two sentences tied to a moment in this transcript with its timestamp. For the next class session: an unfinished thread, a deferred student question, or a point that did not land. For the next time the class is taught: a change to the plan, the materials or the sequence that this session\'s evidence supports. No general teaching advice.';
+const ALWAYS = [
+  {id:'happened', title:'The class as it happened', blurb:'A table of the parts with times, and the timeline graph. Always the first reply.', method: () => 'The table lists the parts of the class in order with start time and minutes, judged from topic shifts and the instructor\'s framing. The timeline block: ' + tlMethod().join(' ')},
+  {id:'consider', title:'Things to consider', blurb:'For the next class session, and for the next time you teach this class. One to three items each.', method: () => CONSIDER_METHOD}
+];
+const est = m => `<details class="est"><summary>How is this estimated?</summary><p>${escH(m)}</p></details>`;
+const box = a => `<div class="item"><label class="check"><input type="checkbox" data-area="${a.id}" ${a.on?'checked':''}><span>${escH(a.title)}<small>${escH(a.blurb)}</small></span></label>${est(a.method)}</div>`;
+$('areaList').innerHTML = AREAS.filter(a => a.on).map(box).join('');
+$('moreList').innerHTML = AREAS.filter(a => !a.on).map(box).join('');
+$('docList').innerHTML = DOCS.map(d => `<div class="item"><label class="check"><input type="checkbox" data-doc="${d.id}" checked><span>${escH(d.title)}<small>${escH(d.blurb)}</small></span></label>${est(d.method)}</div>`).join('');
+$('ownEst').querySelector('p').textContent = OWN_METHOD;
+function drawAlways(){ $('alwaysList').innerHTML = ALWAYS.map(a => `<div class="item"><div class="check" style="cursor:default"><span>${escH(a.title)}<small>${escH(a.blurb)}</small></span></div>${est(a.method())}</div>`).join(''); }
+const own = () => $('own').value.split('\n').map(s => s.trim()).filter(Boolean).map((q,i) => ({id:'own'+i, title:q, blurb:q, on:true, method:OWN_METHOD}));
+const chosen = () => [...AREAS.filter(a => document.querySelector(`[data-area="${a.id}"]`).checked), ...own()];
+const docs = () => DOCS.filter(d => document.querySelector(`[data-doc="${d.id}"]`).checked);
+document.querySelectorAll('[data-area],[data-doc]').forEach(c => c.addEventListener('change', () => { drawAlways(); if (cues.length) render(); }));
+let ownT; $('own').addEventListener('input', () => { clearTimeout(ownT); ownT = setTimeout(() => { if (cues.length) render(); }, 400); });
+/* follow-up questions the instructor can send to U-M GPT to see the method behind a part of the report */
+const followArea = t => `Show your method for the subsection "${t}" in section 3 of the report. Without changing the feedback: say what you counted or judged and what counted as an instance; list every transcript stretch you relied on, with its timestamp and what you took it to show; and say where you estimated rather than counted, and how confident you are in each point.`;
+const followDoc = t => `Show how you produced "${t}": which parts of the transcript and materials each part of it rests on, with timestamps, and what you had to infer or leave out.`;
+const followTl = () => `Show your method for the timeline block in section 1. For each track (parts, instructor talk${chosen().some(a => a.id === 'engagement') ? ', engagement' : ''}${chosen().some(a => a.id === 'reasoning') ? ', reasoning' : ''}${chosen().some(a => a.id === 'building') ? ', building on each other' : ''}${chosen().some(a => a.id === 'confusion') ? ', confusion' : ''}${chosen().some(a => a.id === 'accuracy') ? ', misstatements' : ''}), say how you judged each five-minute interval, and for the three highest and three lowest values on the track give the transcript stretch, with its timestamp, that drove the value. Where you identified the instructor from context, say what told you.`;
+function tlMethod(){
+  const ids = chosen().map(a => a.id), L = [
+    'Plan and what happened: the lesson plan\'s parts with their planned minutes, over the parts actually taught, judged from topic shifts and the instructor\'s framing, each with its start and end minute. The plan is placed at the minute the planned class began, since recordings often start early.',
+    'Who was talking: for each five-minute interval, the percent of the talk that was the instructor\'s, 0 to 100. Captions have no speaker labels, so the instructor is identified from context. Gray marks time before class, breaks and after class.'];
+  if (ids.includes('engagement')) L.push('Engagement: a 1 to 5 rating per interval from how much students talked, back-and-forth between students, student questions, laughter and silences.');
+  if (ids.includes('reasoning')) L.push('Reasoning: the quality of student reasoning in the interval, 1 to 5, or blank where students gave no reasoning.');
+  if (ids.includes('building')) L.push('Building on each other: the number of times in the interval a student took up, extended or challenged another student\'s point.');
+  if (ids.includes('confusion')) L.push('Likely confusion: the number of moments in the interval where students were likely confused.');
+  if (ids.includes('accuracy')) L.push('Misstatements: the number of statements in the interval that misstate the readings.');
+  L.push('Moments: the three to five moments U-M GPT judged most worth your attention.');
+  return L;
+}
+drawAlways();
+$('tlFollow').addEventListener('click', () => copy(followTl(), 'The follow-up question', 'msg3', 'Paste it into the same U-M GPT chat and send.'));
+function shareText(){
+  const lines = ['Timely Feedback pilot: comments on the feedback', 'Date: ' + new Date().toLocaleDateString(), 'Feedback areas chosen: ' + chosen().map(a => a.title).join('; '), '', $('fbnote').value.trim() || '(no comments written)'];
+  if ($('incl').checked && $('fb').value.trim()) lines.push('', 'Feedback received:', $('fb').value.trim());
+  return lines.join('\n');
+}
+$('share').addEventListener('change', e => $('sharePanel').classList.toggle('hidden', !e.target.checked));
+$('incl').addEventListener('change', e => $('inclPanel').classList.toggle('hidden', !e.target.checked));
+$('copyShare').addEventListener('click', async () => {
+  const text = shareText();
+  try { await navigator.clipboard.writeText(text); $('msg2').textContent = 'Comments copied. Paste them into the email.'; }
+  catch(e){ $('msg2').textContent = 'Your browser blocked copying. Here they are to copy by hand:'; const pre = document.createElement('pre'); pre.textContent = text; $('msg2').appendChild(pre); }
+  $('mail').href = 'mailto:kevinmil@umich.edu?subject=' + encodeURIComponent('Timely Feedback pilot comments');
+});
+
+function render(){
+  if (!cues.length) return;
+  const {text: names} = {text: $('names').value};
+  const replace = buildNameReplacer(names);
+  const c = compact(cues, Math.max(10, +$('chunk').value || 30), Math.max(3, +$('gap').value || 8));
+  const r = replace(c.lines.join('\n'));
+  const q = check(cues);
+  window._tx = r.text; window._q = q;
+  window._chunks = []; let lastT = 0;
+  r.text.split('\n').forEach(l => { const m = l.match(/^\[(\d+(?::\d{2}){1,2})\]\s?(.*)$/); if (m){ lastT = toSec(m[1]); window._chunks.push({t: lastT, line: l}); } else if (l.trim()) window._chunks.push({t: lastT, line: l}); });
+  window._long = c.long;
+  $('stats').innerHTML = [
+    [fmt(q.dur, q.dur >= 3600), 'length'],
+    [q.words.toLocaleString(), 'words'],
+    [c.pauses.length, 'pauses marked'],
+    [r.n, 'names replaced']
+  ].map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('qual').className = 'qual' + (q.level === 'poor' ? ' poor' : '');
+  $('qual').textContent = report(q);
+  if (noTimes){ $('qual').className = 'qual poor'; $('qual').textContent = 'This file has no timestamps, so the feedback can\'t say when things happened and there will be no timeline. If you can, download the caption file (.srt or .vtt) instead of a plain transcript.'; }
+  $('preview').textContent = r.text.slice(0, 4000) + (r.text.length > 4000 ? '\n…' : '');
+  $('wait').classList.add('hidden'); $('out').classList.remove('hidden');
+  drawMsgs();
+  $('msg').textContent = `About ${Math.round(full().length/1000)}k characters to paste.`;
+}
+/* The report is asked for one section at a time: U-M GPT cuts long replies off, and a reasoning model spends part of its allowance thinking. */
+function pieces(){
+  const ch = chosen(), ds = docs(), has = id => ds.some(d => d.id === id), doc = id => DOCS.find(d => d.id === id);
+  const p = [{title:'the class as it happened: the table and the timeline', asks:['section 1, the class as it happened: the table and the timeline block']}];
+  if (has('summary')) p.push({title:'the class summary for students', asks:[doc('summary').sec]});
+  if (!ch.length) p.push({title:'feedback: general observations', asks:['section 3, four to six general observations about the class, each tied to timestamps']});
+  for (let i = 0; i < ch.length; i += 2){ const g = ch.slice(i, i + 2); p.push({title:'feedback: ' + g.map(a => a.title).join('; '), asks:g.map(a => `in section 3, the subsection "${a.title}"`)}); }
+  if (has('taught')) p.push({title:'the lesson as taught', asks:[doc('taught').sec]});
+  if (has('revised')) p.push({title:'the revised lesson plan', asks:[doc('revised').sec]});
+  p.push({title:'things to consider for the next session and for the next time you teach this class, and the Notes', asks:['section 6, things to consider: one to three items for the next class session and one to three for the next time you teach this class', 'the Notes']});
+  return p;
+}
+function messages(){
+  const p = pieces();
+  return $('rmode').value === 'one' ? [{title:'the whole report', asks:p.flatMap(x => x.asks)}] : p;
+}
+function delivery(i){
+  const ms = messages(), n = ms.length, list = ms[i].asks.map(x => '- ' + x).join('\n');
+  if (n === 1) return ['# How to deliver the report', 'Write the whole report in this reply, in this order:', list, 'If you run out of room, stop at a section boundary; I will ask you to continue.'].join('\n');
+  if (i === 0) return ['# How to deliver the report', `U-M GPT cuts long replies off, so I will ask for the report one section at a time, in ${n} messages in this chat. In this reply write only:`, list, 'Then stop; my next message will ask for the next section. Keep the same headings and numbering throughout the report and do not repeat anything already written.'].join('\n');
+  const last = i === n - 1;
+  return ['Continue the same report, using the same instructions, transcript and materials as before. Write only:', list, 'Keep the same headings and numbering and do not repeat anything already written.' + (last ? ' This is the last section.' : ' Then stop; my next message will ask for the next section.')].join('\n');
+}
+function drawMsgs(){
+  if (!cues.length) return;
+  const ms = messages(), n = ms.length;
+  $('rmsg').textContent = n === 1
+    ? 'One message asking for the whole report. U-M GPT cuts long replies off, so choose this only for a short class with few areas. If the reply stops, send "Please continue from where you stopped."'
+    : `${n} messages, one section each, so that no reply runs past U-M GPT's length limit. Message 1 carries the instructions and transcript and asks for the class as it happened, including the timeline. The rest are short follow-ups you send in the same chat, one at a time, after each reply finishes.`;
+  $('msgList').innerHTML = ms.map((m, i) => `<li><button type="button" data-m="${i}"${i ? ' class="ghost"' : ''}>Copy message ${i + 1}</button><span>${i === 0 ? '<b>Instructions and transcript.</b> ' : ''}Asks for ${escH(m.title)}${/[.?!]$/.test(m.title) ? '' : '.'}</span></li>`).join('');
+  $('stepF').classList.toggle('hidden', n === 1);
+}
+function full(){
+  const notes = $('notes').value.trim(), goals = $('goals').value.trim();
+  const areas = chosen().map((a,i) => `${i+1}. ${a.title}\nMethod: ${a.method}`).join('\n\n');
+  return [$('prompt').value.trim(), '', delivery(0), '', '# Instructor notes', notes || '(none given)', '', "# Instructor's goals", goals || '(none given)', '', '# Feedback I want', areas || '(no areas chosen; give four to six general observations)', '', '# Timeline', timelineAsk(), '', '# Course materials', matsText(), '', '# Recording check', report(window._q), '', `# Transcript${fileName ? ' (' + fileName + ')' : ''}`, window._tx].join('\n');
+}
+async function copy(text, label, target, tail){
+  const out = $(target || 'msg'), after = tail || 'Paste it into a new U-M GPT chat.';
+  try { await navigator.clipboard.writeText(text); out.textContent = `${label} copied. ${after}`; }
+  catch(e){
+    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch(_){}
+    t.remove();
+    out.textContent = ok ? `${label} copied. ${after}` : 'Your browser blocked copying. Select the text and copy it by hand.';
+  }
+}
+function load(f){
+  if (!f) return;
+  fileName = f.name; $('fname').textContent = f.name; noTimes = false;
+  (f.text ? f.text() : new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsText(f); })).then(t => {
+    cues = parseCaptions(t);
+    if (!cues.length){
+      const plain = t.trim();
+      if (plain){ cues = [{start:0, end:0, text:plain}]; noTimes = true; }
+    }
+    if (!cues.length){ $('wait').textContent = 'No captions found in that file.'; $('wait').classList.remove('hidden'); $('out').classList.add('hidden'); return; }
+    render();
+  });
+}
+$('drop').addEventListener('click', () => $('file').click());
+$('drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('file').click(); } });
+$('file').addEventListener('change', e => load(e.target.files[0]));
+['dragover','dragenter'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave','drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => load(e.dataTransfer.files[0]));
+['names','chunk','gap'].forEach(id => $(id).addEventListener('input', render));
+['notes','goals'].forEach(id => $(id).addEventListener('input', () => { if (cues.length) $('msg').textContent = `About ${Math.round(full().length/1000)}k characters to paste.`; }));
+$('msgList').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (!b) return; const i = +b.dataset.m; copy(i === 0 ? full() : delivery(i), `Message ${i + 1}`, 'msg', i === 0 ? 'Paste it into a new U-M GPT chat.' : 'Paste it into the same U-M GPT chat, after the previous reply has finished.'); });
+$('rmode').addEventListener('change', () => { if (cues.length) render(); });
+$('copyT').addEventListener('click', () => copy(window._tx || '', 'Transcript'));
+try { const saved = localStorage.getItem('tf-prompt'); if (saved) $('prompt').value = saved; } catch(e){}
+$('prompt').addEventListener('input', () => { try { localStorage.setItem('tf-prompt', $('prompt').value); } catch(e){} });
+$('reset').addEventListener('click', () => { $('prompt').value = DEFAULT_PROMPT; try { localStorage.removeItem('tf-prompt'); } catch(e){} });
+}
+</script>
+</body>
+</html>
