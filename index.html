@@ -187,7 +187,7 @@ button.mbtn:focus-visible{outline:2px solid var(--amber)}
         <p class="hint">Choose the feedback areas and the documents you want. Under each item, "How is this estimated?" shows exactly what U-M GPT is told to count or judge, and how; the same text is sent with the transcript. Afterwards you can ask U-M GPT to show its work on any part.</p>
         <p class="lab">Always included</p>
         <div id="alwaysList"></div>
-        <p class="lab">Feedback areas</p>
+        <p class="lab">Feedback areas (choose any; none is chosen to start with)</p>
         <div id="areaList"></div>
         <details><summary>More areas</summary><div id="moreList"></div></details>
         <label class="lab" for="own">Your own questions, one per line</label>
@@ -656,7 +656,7 @@ let fbT; $('fb').addEventListener('input', () => { clearTimeout(fbT); fbT = setT
 
 let cues = [], fileName = '', noTimes = false;
 const escH = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-/* Each area: what U-M GPT is asked to count or judge, and how to report it. The same text is shown to the instructor as the method. */
+/* Each area: what U-M GPT is asked to count or judge, and how to report it. The same text is shown to the instructor as the method. 'on' puts an area in the main list rather than under More areas; none is checked by default. */
 const AREAS = [
   {id:'confusion', on:true, title:'Moments where students were likely confused', blurb:'Points where students seemed confused, with what probably caused it and how to clarify.',
    method:'Count moments where students were likely confused. A moment counts when a student asks for clarification or repeats a question just answered, an answer misreads the idea or the reading, a question is followed by a [pause] of 8 seconds or more, or the instructor re-explains the same point. For each, give the timestamp, which of those signs you saw, the likely cause, and one way to clarify it next time; end with the count. Without speaker labels, who is confused is inferred from context, and quiet students are often not captioned.'},
@@ -692,7 +692,7 @@ const ALWAYS = [
   {id:'consider', title:'Things to consider', blurb:'For the next class session, and for the next time you teach this class. One to three items each.', method: () => CONSIDER_METHOD}
 ];
 const est = m => `<details class="est"><summary>How is this estimated?</summary><p>${escH(m)}</p></details>`;
-const box = a => `<div class="item"><label class="check"><input type="checkbox" data-area="${a.id}" ${a.on?'checked':''}><span>${escH(a.title)}<small>${escH(a.blurb)}</small></span></label>${est(a.method)}</div>`;
+const box = a => `<div class="item"><label class="check"><input type="checkbox" data-area="${a.id}"><span>${escH(a.title)}<small>${escH(a.blurb)}</small></span></label>${est(a.method)}</div>`;
 $('areaList').innerHTML = AREAS.filter(a => a.on).map(box).join('');
 $('moreList').innerHTML = AREAS.filter(a => !a.on).map(box).join('');
 $('docList').innerHTML = DOCS.map(d => `<div class="item"><label class="check"><input type="checkbox" data-doc="${d.id}" checked><span>${escH(d.title)}<small>${escH(d.blurb)}</small></span></label>${est(d.method)}</div>`).join('');
