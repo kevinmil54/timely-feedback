@@ -46,6 +46,7 @@ button.ghost{background:transparent;color:var(--blue)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .msg{font-size:14px;color:var(--mute);min-height:20px;margin-top:8px}
 .priv{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+.keep{border-left:4px solid var(--blue);background:var(--panel);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 28px;font-size:15px}
 .hidden{display:none}
 .rep{border:1px solid var(--line);border-radius:10px;padding:6px 18px 14px;margin-top:8px;max-height:720px;overflow:auto}
 .rep h1,.rep h2,.rep h3,.rep h4{font:600 18px/1.3 "Source Serif 4",Georgia,serif;margin:18px 0 6px}.rep h3,.rep h4{font-size:16px}
@@ -109,12 +110,13 @@ button.mbtn:focus-visible{outline:2px solid var(--amber)}
 <main class="wrap">
   <h1>Get feedback on a class from its transcript</h1>
   <p class="lede">Turn the caption file from your class recording into messages for U-M GPT. You'll get back a timeline of the class, a summary for students, feedback on the areas you choose, the lesson as taught, a revised plan for next time, and a few things to consider for the next session and the next time you teach the class. Every part comes with how it was estimated.</p>
+  <p class="keep"><b>Your transcript stays on your computer.</b> This page runs entirely in your browser and sends nothing anywhere. The transcript leaves your machine only when you paste it into your own U-M GPT chat, and U-M GPT is on the university's permitted list for student records.</p>
 
   <section class="step">
     <div class="n">1</div>
     <div>
       <h2>Add the caption file</h2>
-      <p class="hint">Use the caption file from Panopto, CAEN Lecture Recording or Zoom (.srt, .vtt or .txt). It needs timestamps.</p>
+      <p class="hint">Use the caption file from Panopto, CAEN Lecture Recording or Zoom (.srt, .vtt or .txt). It needs timestamps. Choosing a file here does not upload it: the page reads it in your browser and nothing is sent until you paste into U-M GPT yourself.</p>
       <details class="how">
         <summary>How to download your caption file</summary>
         <h3 class="sub">Panopto</h3>
@@ -311,7 +313,7 @@ Two short lists at the end of the report. Transcript corrections: terms you rein
     </div>
   </section>
 
-  <p class="priv">Everything on this page runs in your own browser. The transcript isn't uploaded anywhere until you paste it into your own U-M GPT conversation.</p>
+  <p class="priv">Everything on this page runs in your own browser; the page has no server and keeps nothing. Your transcript stays on your computer until you paste it into your own U-M GPT conversation, and the report you paste back stays in this tab.</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
